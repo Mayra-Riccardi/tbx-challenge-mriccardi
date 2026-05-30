@@ -1,10 +1,14 @@
-const express = require('express');
-const app = express();
-  
-app.use(express.json());
-  
-app.get('/', (req, res) => {
-    res.json({ status: 'ok' });
-});
+const express = require('express')
+const app = express()
 
-module.exports = app;
+const filesRoutes = require('./routes/files.routes')
+
+app.use(express.json())
+
+app.get('/', (req, res) => {
+  res.json({ status: 'ok' })
+})
+
+app.use('/files', filesRoutes)
+
+module.exports = app
