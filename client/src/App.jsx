@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { Container } from 'react-bootstrap'
+import FilesTable from './components/FilesTable'
 import { getFilesData } from './api/files'
 
 function App () {
@@ -9,10 +11,15 @@ function App () {
   }, [])
 
   return (
-    <div>
-      <h1>React App</h1>
-      <pre>{JSON.stringify(data, null, 2)}</pre>
-    </div>
+    <>
+      <header className='app-header text-white py-2 px-4 mb-4 border border-dark'>
+        <h4 className='m-0'>React Test App</h4>
+      </header>
+
+      <Container className='mb-4'>
+        <FilesTable data={data} />
+      </Container>
+    </>
   )
 }
 
