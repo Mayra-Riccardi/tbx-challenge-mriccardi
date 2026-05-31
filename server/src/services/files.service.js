@@ -5,8 +5,17 @@ async function getFileList () {
   return filesRepository.listFiles()
 }
 
-async function getFilesData () {
-  const filenames = await filesRepository.listFiles()
+async function getFilesData (fileName = null) {
+  let filenames = await filesRepository.listFiles()
+
+  if (fileName) {
+    if (!filenames.includes(fileName)) {
+      const err = new Error(`File not found: ${fileName}`)
+      err.status = 404
+      throw err
+    }
+    filenames = [fileName]
+  }
 
   const results = await Promise.allSettled(
     filenames.map(name => filesRepository.getFile(name))

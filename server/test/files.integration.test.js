@@ -69,4 +69,27 @@ describe('GET /files/data', () => {
     expect(response.status).to.equal(500)
     expect(response.body).to.have.property('error')
   })
+
+  it('filters to a specific file when fileName query param is provided', async () => {
+    sinon.stub(filesRepository, 'listFiles').resolves(['a.csv', 'b.csv', 'c.csv'])
+    sinon.stub(filesRepository, 'getFile').resolves(
+      'file,text,number,hex\nb.csv,Valid,1,70ad29aacf0b690b0467fe2b2767f765'
+    )
+
+    const response = await request(app).get('/files/data?fileName=b.csv')
+
+    expect(response.status).to.equal(200)
+    expect(response.body).to.have.lengthOf(1)
+    expect(response.body[0].file).to.equal('b.csv')
+  })
+
+  it('returns 404 when requested fileName does not exist', async () => {
+    sinon.stub(filesRepository, 'listFiles').resolves(['a.csv', 'b.csv'])
+
+    const response = await request(app).get('/files/data?fileName=missing.csv')
+
+    expect(response.status).to.equal(404)
+    expect(response.body).to.have.property('error')
+    expect(response.body.error).to.include('missing.csv')
+  })
 })
