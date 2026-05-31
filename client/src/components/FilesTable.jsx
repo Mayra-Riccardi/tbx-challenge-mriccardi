@@ -1,6 +1,8 @@
 import { Table } from 'react-bootstrap'
 
 function FilesTable ({ data }) {
+  const hasLines = data.some(file => file.lines.length > 0)
+
   return (
     <Table striped bordered hover responsive>
       <thead>
@@ -12,16 +14,24 @@ function FilesTable ({ data }) {
         </tr>
       </thead>
       <tbody>
-        {data.flatMap(file =>
-          file.lines.map((line, index) => (
-            <tr key={`${file.file}-${index}`}>
-              <td>{file.file}</td>
-              <td>{line.text}</td>
-              <td>{line.number}</td>
-              <td>{line.hex}</td>
+        {hasLines
+          ? data.flatMap(file =>
+            file.lines.map((line, index) => (
+              <tr key={`${file.file}-${index}`}>
+                <td>{file.file}</td>
+                <td>{line.text}</td>
+                <td>{line.number}</td>
+                <td>{line.hex}</td>
+              </tr>
+            ))
+          )
+          : (
+            <tr>
+              <td colSpan='4' className='text-muted fst-italic text-center'>
+                File empty
+              </td>
             </tr>
-          ))
-        )}
+            )}
       </tbody>
     </Table>
   )
