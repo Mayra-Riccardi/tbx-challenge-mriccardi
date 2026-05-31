@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Container, Form } from 'react-bootstrap'
+import { Container, Form, Spinner, Alert } from 'react-bootstrap'
 import FilesTable from './components/FilesTable'
 import { getFilesData, getFilesList } from './api/files'
 
@@ -7,13 +7,27 @@ function App () {
   const [data, setData] = useState([])
   const [filenames, setFilenames] = useState([])
   const [selectedFile, setSelectedFile] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
-    getFilesList().then(setFilenames)
+    getFilesList()
+      .then(setFilenames)
+      .catch(err => setError(err.message))
   }, [])
 
   useEffect(() => {
-    getFilesData(selectedFile).then(setData)
+    setLoading(true)
+    setError(null)
+    getFilesData(selectedFile)
+      .then(json => {
+        setData(json)
+        setLoading(false)
+      })
+      .catch(err => {
+        setError(err.message)
+        setLoading(false)
+      })
   }, [selectedFile])
 
   return (
@@ -34,7 +48,28 @@ function App () {
           ))}
         </Form.Select>
 
-        <FilesTable data={data} />
+        {loading && (
+          <div
+            className='d-flex justify-content-center align-items-center'
+            style={{ minHeight: '50vh' }}
+          >
+            <Spinner
+              animation='border'
+              className='spinner-coral'
+              role='status'
+            >
+              <span className='visually-hidden'>Loading...</span>
+            </Spinner>
+          </div>
+        )}
+
+        {error && (
+          <Alert variant='danger'>
+            Error: {error}
+          </Alert>
+        )}
+
+        {!loading && !error && <FilesTable data={data} />}
       </Container>
     </>
   )

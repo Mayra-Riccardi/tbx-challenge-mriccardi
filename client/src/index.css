@@ -14,3 +14,7 @@ body {
 .thead-divider {
   border-bottom: 3px solid black;
 }
+
+.spinner-coral {
+  color: var(--color-coral);
+}
