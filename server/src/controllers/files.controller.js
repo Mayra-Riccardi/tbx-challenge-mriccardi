@@ -9,4 +9,13 @@ async function getFileList (req, res, next) {
   }
 }
 
-module.exports = { getFileList }
+async function getFilesData (req, res, next) {
+  try {
+    const data = await filesService.getFilesData()
+    res.json(data)
+  } catch (err) {
+    next(err)
+  }
+}
+
+module.exports = { getFileList, getFilesData }
