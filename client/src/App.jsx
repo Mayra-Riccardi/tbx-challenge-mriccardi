@@ -42,7 +42,7 @@ function App () {
           onChange={(e) => setSelectedFile(e.target.value)}
           className={`mb-3 ${selectedFile === '' ? 'text-muted' : ''}`}
         >
-          <option value=''>Filter by file</option>
+          <option value=''>All files</option>
           {filenames.map(name => (
             <option key={name} value={name}>{name}</option>
           ))}
