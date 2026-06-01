@@ -49,6 +49,23 @@ npm install
 npm run dev
 ```
 
+## Run with Docker
+
+Alternatively, both apps can be run together with Docker Compose and each image pins its own Node version (14 for the server, 16 for the client):
+
+```bash
+docker compose up --build
+```
+
+This starts both services on the same network:
+
+- **API** → http://localhost:3000
+- **Client** → http://localhost:5173
+
+The client reaches the API through the Vite dev proxy, which targets the `server` service by name on the Compose network (`BACKEND_URL=http://server:3000`).
+
+Stop with `Ctrl+C` or `docker compose down`.
+
 ## Tests
 
 The API includes a test suite (Mocha + Chai + Sinon + Supertest):
@@ -57,16 +74,3 @@ The API includes a test suite (Mocha + Chai + Sinon + Supertest):
 cd server
 npm test
 ```
-
-## Optional points implemented
-
-**API**
-
-- `GET /files/list` endpoint that returns the available files.
-- `fileName` query param filter on `GET /files/data?fileName=<name>`.
-- [StandardJS](https://standardjs.com) code style.
-
-**Frontend**
-
-- File name filter that combines the `GET /files/list` endpoint with the `fileName` query param.
-- StandardJS code style.

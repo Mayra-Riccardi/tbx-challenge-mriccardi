@@ -118,7 +118,3 @@ The app reads from `src/config/index.js` and supports environment variable overr
 | `PORT` | `3000` | HTTP port |
 | `EXTERNAL_API_URL` | `https://echo-serv.tbxnet.com/v1` | Upstream base URL |
 | `EXTERNAL_API_KEY` | `aSuperSecretKey` | Upstream bearer token |
-
-## Notes
-
-- This project targets **Node 14**. Because of that, dependencies are pinned to the last versions that still support it: Express 4 (v5 needs Node 18+), Mocha 10, Chai 4.
